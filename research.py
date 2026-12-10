@@ -9,7 +9,15 @@ import numpy as np
 from src.solver import Params, SchrodingerSolver
 from src.visualizer import Visualizer
 
-RES = dict(sigma=4.0, x0=-15.0, L=60.0, N=1024, dt=0.01, steps=5000)
+# Увеличили размер области (L=100) и время симуляции (steps=10000)
+RES = dict(
+    sigma=4.0,
+    x0=-20.0,
+    L=200.0,      # Огромная область (от -100 до 100)
+    N=4096,       # Много точек для точности
+    dt=0.01,
+    steps=6000,   # Время = 60. Волна успеет пройти барьер, но не ударится о края
+)
 
 def numeric_T(E, V0, a, verbose=False):
     """Прогон одной симуляции и возврат коэффициента прохождения T."""
